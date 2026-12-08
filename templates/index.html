@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if name %}Welcome {{ name }}{% else %}Login{% endif %} - Flask Routing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='hello.js') }}"></script>
+</head>
+<body>
+    <div class="card">
+        {% if name %}
+            <span class="badge">Autentikasi Berhasil</span>
+            <h2>Welcome, {{ name }}!</h2>
+            <p class="subtitle">
+                Permintaan berhasil diproses menggunakan HTTP method <span class="method-tag">{{ method }}</span>
+            </p>
+            <a href="{{ url_for('index') }}">
+                <button type="button" class="btn btn-secondary">&larr; Kembali ke Halaman Login</button>
+            </a>
+        {% else %}
+            <span class="badge">Flask Web App</span>
+            <h2>Selamat Datang</h2>
+            <p class="subtitle">Masukkan nama Anda untuk menguji routing POST &amp; GET pada Flask.</p>
+
+            <form action="{{ url_for('login') }}" method="post">
+                <div class="form-group">
+                    <label for="nm">Nama Lengkap</label>
+                    <input type="text" id="nm" name="nm" placeholder="Contoh: Raiyan Priyadi" required autocomplete="off" />
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="button" class="btn btn-secondary" onclick="sayHello()">Cek Sapaan</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
